@@ -37,7 +37,6 @@ public class AuthController {
 
     @PostMapping("/signin")
     public ResponseEntity<AuthResponse> signIn(@RequestBody SignInRequest request) {
-        System.out.println(request);
         AuthResponse response = authService.signIn(request);
         return ResponseEntity.ok(response);
     }

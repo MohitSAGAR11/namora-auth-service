@@ -47,11 +47,8 @@ public class AuthService {
 
         String accessToken = jwtService.generateAccessToken(user.getEmail());
         String refreshToken = jwtService.generateRefreshToken(user.getEmail());
-        System.out.println(refreshToken);
-        System.out.println(user);
         user.setRefreshToken(refreshToken);
-        User savedUser = userRepository.save(user);
-        System.out.println(savedUser);
+        userRepository.save(user);
 
         return new AuthResponse(
                 accessToken,
