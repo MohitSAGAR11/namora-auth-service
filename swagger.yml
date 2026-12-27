@@ -5,7 +5,7 @@ info:
     Authentication service for Namora application providing user registration, login, logout, and token refresh capabilities.
     
     ## Authentication
-    Most endpoints require JWT Bearer token authentication. Include the token in the Authorization header:
+    Only logout requires a JWT Bearer token. Include the access token in the Authorization header:
     ```
     Authorization: Bearer <your-access-token>
     ```
@@ -16,11 +16,14 @@ info:
     3. **Use Access Token**: Make authenticated requests
     4. **Refresh Token**: Get new tokens when access token expires
     5. **Logout**: Invalidate refresh token
+    
+    ## Errors
+    The 400, 401 and 409 answers below are not switched on yet. Today every failed request is answered with 403 and an empty body.
 
   version: 1.0.0
 
 servers:
-  - url: http://localhost:8080
+  - url: http://localhost:8087
     description: Local development server
 
 tags:
@@ -79,7 +82,7 @@ paths:
                     timestamp: '2024-01-22T10:30:00'
                     status: 400
                     error: Bad Request
-                    message: Password must be at least 8 characters
+                    message: Password must be at least 6 characters
                     path: /api/auth/signup
         '409':
           description: Conflict - User already exists
@@ -273,9 +276,9 @@ components:
         password:
           type: string
           format: password
-          description: User's password (minimum 8 characters recommended)
+          description: User's password (at least 6 characters)
           example: SecurePass123!
-          minLength: 8
+          minLength: 6
 
     SignInRequest:
       type: object
